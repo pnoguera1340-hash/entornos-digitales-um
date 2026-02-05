@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa UM - Entornos Digitales</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --um-blue: #003366;
+            --um-gold: #c5a059;
+            --text-dark: #1a252f;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navegación Superior */
+        nav {
+            background: var(--um-blue);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .logo { color: var(--um-gold); font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { 
+            color: white; 
+            text-decoration: none; 
+            font-size: 0.85rem; 
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        nav ul li a:hover { color: var(--um-gold); }
+
+        /* Header Principal */
+        header {
+            background: linear-gradient(135deg, rgba(0,51,102,0.95), rgba(0,51,102,0.85)), 
+                        url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        header h1 { font-size: 2.8rem; margin-bottom: 15px; letter-spacing: -1px; }
+        header .docente { font-size: 1.3rem; color: var(--um-gold); font-weight: 300; }
+
+        /* Grid de Contenidos */
+        main { max-width: 1200px; margin: -50px auto 40px; padding: 0 20px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: left;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border-top: 5px solid var(--um-blue);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-top-color: var(--um-gold);
+        }
+
+        .card i { font-size: 2rem; color: var(--um-gold); margin-bottom: 20px; }
+        .card h3 { margin-bottom: 12px; color: var(--um-blue); font-size: 1.4rem; }
+        .card p { color: #555; font-size: 0.95rem; }
+
+        /* Panel Dinámico */
+        #dynamic-panel {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 27, 42, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .panel-content {
+            background: white;
+            width: 95%;
+            max-width: 700px;
+            max-height: 85vh;
+            padding: 50px;
+            border-radius: 25px;
+            position: relative;
+            overflow-y: auto;
+            animation: slideUp 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px; right: 30px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #ccc;
+            transition: 0.3s;
+        }
+        .close-btn:hover { color: var(--um-blue); }
+
+        .panel-body h2 { color: var(--um-blue); margin-bottom: 20px; border-bottom: 2px solid var(--um-gold); padding-bottom: 10px; }
+        .panel-body h4 { color: var(--um-gold); margin: 20px 0 10px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .panel-body ul { padding-left: 1.2rem; margin-bottom: 20px; }
+        .panel-body li { margin-bottom: 8px; color: #444; }
+
+        footer { text-align: center; padding: 60px 20px; color: #7f8c8d; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Universidad de Montevideo</div>
+    <ul>
+        <li><a onclick="show('fund')">Fundamentación</a></li>
+        <li><a onclick="show('m1')">Módulos</a></li>
+        <li><a onclick="show('eval')">Evaluación</a></li>
+    </ul>
+</nav>
+
+<header>
+    <h1>Entornos y Materiales Digitales</h1>
+    <div class="docente">Mag. (c) Paola Noguera</div>
+</header>
+
+<main>
+    <div class="grid">
+        <div class="card" onclick="show('fund')">
+            <i class="fas fa-university"></i>
+            <h3>Fundamentación</h3>
+            <p>El rol de la tecnología como nivelador social y herramienta para cerrar la brecha educativa contemporánea.</p>
+        </div>
+
+        <div class="card" onclick="show('m1')">
+            <i class="fas fa-users"></i>
+            <h3>Módulo I: Cultura</h3>
+            <p>Del docente transmisor al facilitador: análisis de los nuevos escenarios y roles en la era digital.</p>
+        </div>
+
+        <div class="card" onclick="show('m2')">
+            <i class="fas fa-laptop-code"></i>
+            <h3>Módulo II: Entornos</h3>
+            <p>Análisis de plataformas LMS y modalidades híbridas (B-Learning, M-Learning) para comunidades de aprendizaje.</p>
+        </div>
+
+        <div class="card" onclick="show('m3')">
+            <i class="fas fa-edit"></i>
+            <h3>Módulo III: Diseño</h3>
+            <p>Creación de Recursos Educativos Abiertos (REA) y el uso pedagógico de narrativas transmedia y video.</p>
+        </div>
+
+        <div class="card" onclick="show('m4')">
+            <i class="fas fa-project-diagram"></i>
+            <h3>Módulo IV: Marcos</h3>
+            <p>Integración profunda mediante los modelos SAMR y TPACK para transformar la práctica de enseñanza.</p>
+        </div>
+
+        <div class="card" onclick="show('eval')">
+            <i class="fas fa-check-double"></i>
+            <h3>Evaluación</h3>
+            <p>Proceso integrador basado en la práctica, talleres formativos y el proyecto final de diseño digital.</p>
+        </div>
+    </div>
+</main>
+
+<div id="dynamic-panel" onclick="hide()">
+    <div class="panel-content" onclick="event.stopPropagation()">
+        <span class="close-btn" onclick="hide()">&times;</span>
+        <div id="panel-body" class="panel-body">
+            </div>
+    </div>
+</div>
+
+<footer>
+    Facultad de Humanidades y Educación | Carga Horaria: 30 Horas | Modalidad: Taller Obligatorio
+</footer>
+
+<script>
+    const data = {
+        fund: {
+            title: "1. Fundamentación Pedagógica",
+            content: `
+                <p>La creación de espacios virtuales, respaldados por modelos instruccionales adecuados, es clave para la <b>reducción de la brecha educativa</b>.</p>
+                <h4>Ejes Centrales:</h4>
+                <ul>
+                    <li>Superación de limitaciones geográficas y socioeconómicas.</li>
+                    <li>Fomento del aprendizaje activo y la colaboración en red.</li>
+                    <li>Nivelación de oportunidades para estudiantes de diversos contextos.</li>
+                </ul>
+                <p><i>"Mezclar lo presencial y lo virtual es hoy una necesidad para una educación de calidad" (Area, 2020).</i></p>`
+        },
+        m1: {
+            title: "Módulo I: La Enseñanza en la Cultura Digital",
+            content: `
+                <h4>Temas Principales:</h4>
+                <ul>
+                    <li>La enseñanza en la cultura contemporánea: nuevos escenarios.</li>
+                    <li>El rol del docente: de proveedor de información a curador y facilitador.</li>
+                    <li>El estudiante como prosumidor: creador y consumidor de contenidos.</li>
+                </ul>
+                <h4>Referencia Clave:</h4>
+                <p>Análisis de la transformación de las aulas hacia el futuro según Carina Lion (2017).</p>`
+        },
+        m2: {
+            title: "Módulo II: Entornos Virtuales de Aprendizaje (EVA)",
+            content: `
+                <h4>Dimensiones del Análisis:</h4>
+                <ul>
+                    <li>Caracterización de los EVA: E-learning, M-learning y B-learning.</li>
+                    <li>Gestión de la comunicación: Foros, chats y tutoría en línea.</li>
+                    <li>Criterios de selección de plataformas LMS y redes sociales educativas.</li>
+                </ul>
+                <h4>Metodología:</h4>
+                <p>Enseñar y aprender en espacios virtuales siguiendo los marcos de Adell y Area (2009).</p>`
+        },
+        m3: {
+            title: "Módulo III: Diseño de Materiales Digitales",
+            content: `
+                <h4>Producción de Contenidos:</h4>
+                <ul>
+                    <li><b>REA:</b> Recursos Educativos Abiertos y licencias Creative Commons.</li>
+                    <li><b>Herramientas:</b> Genially, Canva, eXeLearning y Padlet.</li>
+                    <li><b>Narrativas:</b> Diseño de materiales audiovisuales, podcast y guion educativo.</li>
+                </ul>
+                <h4>Plataformas de Apoyo:</h4>
+                <p>Integración de herramientas específicas como Matific y Aleks en la planificación docente.</p>`
+        },
+        m4: {
+            title: "Módulo IV: Evaluación y Modelos de Integración",
+            content: `
+                <h4>Marcos de Trabajo:</h4>
+                <ul>
+                    <li><b>Modelo TPACK:</b> Conocimiento tecnológico, pedagógico y del contenido (Mishra & Koehler).</li>
+                    <li><b>Modelo SAMR:</b> Sustitución, Aumento, Modificación y Redefinición.</li>
+                </ul>
+                <h4>Evaluación Digital:</h4>
+                <ul>
+                    <li>Feedback mediado por tecnología y evaluación formativa.</li>
+                    <li>Uso de rúbricas digitales y e-portafolios para el seguimiento del aprendizaje.</li>
+                </ul>`
+        },
+        eval: {
+            title: "Sistema de Calificación y Aprobación",
+            content: `
+                <p>El curso se aprueba mediante un proceso de evaluación continua y sumativa.</p>
+                <h4>Distribución de Puntaje:</h4>
+                <ul>
+                    <li><b>20% - Participación:</b> Intervención en foros técnicos y pedagógicos.</li>
+                    <li><b>30% - Avances:</b> Entregas parciales de materiales diseñados en clase.</li>
+                    <li><b>50% - Proyecto Final:</b> Diseño integral de un entorno virtual o secuencia didáctica digital aplicada.</li>
+                </ul>
+                <p><b>Nota:</b> El enfoque es netamente práctico y aplicado a la realidad de aula de cada docente.</p>`
+        }
+    };
+
+    function show(key) {
+        const item = data[key];
+        document.getElementById('panel-body').innerHTML = `
+            <h2>${item.title}</h2>
+            <div>${item.content}</div>
+        `;
+        document.getElementById('dynamic-panel').style.display = 'flex';
+        document.body.style.overflow = 'hidden'; // Bloquea scroll fondo
+    }
+
+    function hide() {
+        document.getElementById('dynamic-panel').style.display = 'none';
+        document.body.style.overflow = 'auto'; // Libera scroll
+    }
+</script>
+
+</body>
+</html>
